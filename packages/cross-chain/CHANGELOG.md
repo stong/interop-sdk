@@ -1,5 +1,29 @@
 # @wonderland/interop-cross-chain
 
+## 0.10.0
+
+### Minor Changes
+
+-   755dc8c: Surface token `name` and `logoURI` on `DiscoveredAssetInfo`
+
+    -   `AssetInfo` (and therefore `DiscoveredAssetInfo`) gains optional `name` and `logoURI` fields.
+    -   Bungee, Across, LiFi Intents and Relay adapters now propagate every metadata field their endpoints actually return; `logoURI` is `undefined` for providers whose discovery endpoints don't include a logo (LiFi `/routes`, Relay `/chains`).
+    -   `toDiscoveredAssets` and `mergeDiscoveredAssets` keep the first non-empty `name` / `logoURI` when the same token shows up under multiple providers, matching how `providers[]` is already merged.
+
+-   2a9154e: Replace axios with native fetch for SES (LavaMoat) compatibility. axios cannot run under SES because `lockdown()` tamper-proofs the JavaScript intrinsics it patches at startup, which blocked any consumer running under SES (Ambire and MetaMask Snaps).
+
+    The SDK now uses a small `HttpClient` / `httpRequest` / `HttpError` wrapper around native `fetch`, with the same observable behavior: 4xx/5xx throw, timeouts via AbortController, JSON serialization, header merging.
+
+    Sources:
+
+    -   [MetaMask Snaps — axios + SES](https://docs.metamask.io/snaps/how-to/debug-a-snap/common-issues/)
+    -   [SES — Endo readme](https://www.npmjs.com/package/ses)
+
+### Patch Changes
+
+-   Updated dependencies [2a9154e]
+    -   @wonderland/interop-addresses@0.7.0
+
 ## 0.9.0
 
 ### Minor Changes
