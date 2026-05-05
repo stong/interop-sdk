@@ -85,14 +85,6 @@ export const chainReferenceToBinary = (
     chainType: ChainTypeName,
 ): Uint8Array => {
     switch (chainType) {
-        case ChainTypeName.EIP155:
-            return convertToBytes(chainReference, "decimal");
-        case ChainTypeName.BIP122:
-            return convertToBytes(chainReference, "hex");
-        case ChainTypeName.SOLANA:
-            return convertToBytes(chainReference, "base58");
-        case ChainTypeName.STARKNET:
-            return convertToBytes(chainReference, "utf8");
         default:
             throw new UnsupportedChainType(chainType);
     }
@@ -174,9 +166,6 @@ export const addressToBinary = (address: string, chainType: ChainTypeName): Uint
 
     switch (chainType) {
         case ChainTypeName.EIP155: {
-            if (!isAddress(address, { strict: false })) {
-                throw new InvalidAddress("EVM address must be a valid Ethereum address");
-            }
             const checksummed = getAddress(address);
             return fromHex(checksummed, "bytes");
         }
@@ -184,9 +173,6 @@ export const addressToBinary = (address: string, chainType: ChainTypeName): Uint
             return bip122AddressToBinary(address);
         case ChainTypeName.SOLANA: {
             const decoded = bs58.decodeUnsafe(address);
-            if (!decoded) {
-                throw new InvalidAddress("Solana address must be a base58 string");
-            }
             return decoded;
         }
         case ChainTypeName.STARKNET:
